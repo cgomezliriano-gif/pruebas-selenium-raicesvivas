@@ -1,0 +1,13 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>RaicesVivas</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f1f5ec;margin:0;color:#23311f}
+header{background:#2f5d36;color:#fff;padding:14px 28px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#fff}main{max-width:860px;margin:28px auto;background:#fff;padding:24px;border-radius:10px}
+input{padding:8px;margin:4px 0 12px;width:100%;box-sizing:border-box}
+button,.btn{background:#2f5d36;color:#fff;border:0;padding:8px 14px;border-radius:6px;text-decoration:none;cursor:pointer;display:inline-block}
+.btn.rojo{background:#b3382c}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}
+.ok{background:#dff3df;padding:10px;border-radius:6px;margin:8px 0}.error{background:#fbe0dd;padding:10px;border-radius:6px;margin:8px 0}
+</style></head><body>
+<header><strong>🌵 RaicesVivas</strong>{% if session.user %}<a id="btn-logout" href="{{ url_for('logout') }}">Cerrar sesión</a>{% endif %}</header>
+<main>{% for cat,m in get_flashed_messages(with_categories=true) %}<div class="{{cat}} mensaje">{{m}}</div>{% endfor %}
+{% block c %}{% endblock %}</main></body></html>

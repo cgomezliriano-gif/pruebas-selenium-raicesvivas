@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block c %}
+<h1>{{titulo}}</h1>
+<form method="post" novalidate>
+<label>Nombre<input id="nombre" name="nombre" value="{{p.nombre}}"></label>
+<label>Especie<input id="especie" name="especie" value="{{p.especie}}"></label>
+<label>Altura (cm)<input id="altura_cm" name="altura_cm" value="{{p.altura_cm}}"></label>
+<label>Cantidad<input id="cantidad" name="cantidad" value="{{p.cantidad}}"></label>
+<button id="btn-guardar" type="submit">Guardar</button> <a class="btn rojo" href="{{ url_for('inicio') }}">Cancelar</a></form>{% endblock %}

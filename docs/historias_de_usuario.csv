@@ -1,0 +1,57 @@
+Summary,Issue Type,Description,Priority
+"HU-01 Iniciar sesión",Story,"Como botánico del vivero quiero iniciar sesión para acceder al inventario de forma segura.
+
+*Criterios de aceptación*
+* Dado usuario 'botanico' y clave válida, al pulsar Entrar veo 'Inventario de plantas'.
+* La sesión se mantiene hasta pulsar Cerrar sesión.
+
+*Criterios de rechazo*
+* Con clave incorrecta se muestra 'Credenciales invalidas' y permanece en /login.
+* Con campos vacíos o textos de 1000 caracteres el sistema rechaza el acceso sin errores.
+* Entrar a / sin sesión redirige a /login.
+
+*Pruebas:* test_hu01_login_exitoso, test_hu01_login_clave_incorrecta, test_hu01_login_campos_vacios_y_texto_enorme",High
+"HU-02 Registrar una planta",Story,"Como botánico quiero registrar una planta para llevar control del inventario.
+
+*Criterios de aceptación*
+* Con nombre (3-50), especie (3-60), altura (0.1-500 cm) y cantidad (1-999) válidos, se muestra 'Planta creada correctamente' y aparece en la tabla.
+* Valores en el límite exacto (nombre 50 caracteres, altura 500, cantidad 999) son aceptados.
+
+*Criterios de rechazo*
+* Nombre vacío: se muestra 'El nombre debe tener entre 3 y 50 caracteres' y no se guarda.
+* Nombre de 51 caracteres, altura 500.1 o cantidad 1000 son rechazados con su mensaje.
+
+*Pruebas:* test_hu02_crear_planta_valida, test_hu02_crear_planta_sin_nombre, test_hu02_crear_planta_valores_limite",High
+"HU-03 Consultar y buscar plantas",Story,"Como botánico quiero listar y buscar plantas por nombre o especie para encontrarlas rápido.
+
+*Criterios de aceptación*
+* La tabla muestra todas las plantas registradas.
+* Buscar 'perlita' (sin distinguir mayúsculas) muestra solo las coincidencias.
+
+*Criterios de rechazo*
+* Si no hay coincidencias se muestra 'Sin resultados'.
+* Con inventario vacío se muestra 'Sin resultados' en lugar de la tabla.
+* Entradas como %';-- no producen errores ni resultados falsos.
+
+*Pruebas:* test_hu03_listar_y_buscar_por_nombre, test_hu03_buscar_texto_inexistente, test_hu03_inventario_vacio_y_busqueda_con_caracteres_especiales",Medium
+"HU-04 Actualizar una planta",Story,"Como botánico quiero editar los datos de una planta para mantener el inventario al día.
+
+*Criterios de aceptación*
+* Al guardar datos válidos se muestra 'Planta actualizada correctamente' y la tabla refleja el cambio.
+* Altura 0.1 (mínimo) es aceptada.
+
+*Criterios de rechazo*
+* Especie vacía: se muestra 'La especie debe tener entre 3 y 60 caracteres' y el registro no cambia.
+* Altura 0 es rechazada.
+
+*Pruebas:* test_hu04_editar_cantidad, test_hu04_editar_con_especie_vacia, test_hu04_altura_minima_valida_y_cero_invalida",Medium
+"HU-05 Eliminar una planta",Story,"Como botánico quiero eliminar una planta para quitar ejemplares que ya no tengo.
+
+*Criterios de aceptación*
+* Al pulsar Eliminar y aceptar la confirmación se muestra 'Planta eliminada correctamente' y desaparece de la tabla.
+* Al eliminar el último registro se muestra 'Sin resultados'.
+
+*Criterios de rechazo*
+* Si se cancela la confirmación, la planta permanece en la tabla.
+
+*Pruebas:* test_hu05_eliminar_confirmando, test_hu05_cancelar_eliminacion, test_hu05_eliminar_ultimo_registro",Medium

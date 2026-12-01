@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block c %}
+<h1>Inventario de plantas</h1>
+<form method="get"><input id="buscar" name="q" value="{{q}}" placeholder="Buscar por nombre o especie">
+<button id="btn-buscar">Buscar</button> <a id="btn-nueva" class="btn" href="{{ url_for('crear') }}">+ Nueva planta</a></form><br>
+{% if plantas %}
+<table id="tabla-plantas"><tr><th>Nombre</th><th>Especie</th><th>Altura (cm)</th><th>Cantidad</th><th></th></tr>
+{% for p in plantas %}<tr>
+<td class="c-nombre">{{p.nombre}}</td><td>{{p.especie}}</td><td class="c-altura">{{p.altura_cm}}</td><td class="c-cantidad">{{p.cantidad}}</td>
+<td><a class="btn btn-editar" href="{{ url_for('editar', pid=p.id) }}">Editar</a>
+<form method="post" action="{{ url_for('eliminar', pid=p.id) }}" style="display:inline"
+ onsubmit="return confirm('¿Eliminar {{p.nombre}}?')"><button class="btn rojo btn-eliminar">Eliminar</button></form></td></tr>{% endfor %}
+</table>
+{% else %}<p id="sin-resultados">Sin resultados: no hay plantas registradas.</p>{% endif %}{% endblock %}
